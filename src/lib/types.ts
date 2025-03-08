@@ -1,0 +1,1 @@
+export type MepRow = [string, number, number]
