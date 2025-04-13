@@ -1,7 +1,7 @@
 <script lang="ts">
   import type {MepRow} from "../lib/types.ts";
-  type Props = {data: MepRow[]};
-  let {data}:Props = $props();
+  type Props = {ordered_ask: MepRow[], ordered_bid: MepRow[]};
+  let {ordered_ask, ordered_bid}:Props = $props();
 </script>
 
 <div class="p-4">
@@ -12,14 +12,20 @@
         <th>Ticker</th>
         <th>Bid</th>
         <th>Ask</th>
+        <th>Ask</th>
+        <th>Bid</th>
+        <th>Ticker</th>
       </tr>
     </thead>
     <tbody>
-      {#each data as {ticker, bid, ask}}
+      {#each ordered_bid as _, i}
         <tr>
-          <td>{ticker}</td>
-          <td>{bid}</td>
-          <td>{ask}</td>
+          <td>{ordered_bid[i].ticker}</td>
+          <td>{ordered_bid[i].bid}</td>
+          <td>{ordered_bid[i].ask}</td>
+          <td>{ordered_ask[i].ask}</td>
+          <td>{ordered_ask[i].bid}</td>
+          <td>{ordered_ask[i].ticker}</td>
         </tr>
       {/each}
     </tbody>
