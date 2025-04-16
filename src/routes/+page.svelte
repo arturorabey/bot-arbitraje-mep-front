@@ -4,6 +4,7 @@
 	import Caja from "./Caja.svelte";
 	import OrdersTable from "./OrdersTable.svelte";
   import { onMount, onDestroy } from 'svelte';
+  import {getUrl} from "../lib/load_url"
   let ordered_bid: MepRow[] = [];
   let ordered_ask: MepRow[] = [];
   let orders: Order[] = [];
@@ -17,8 +18,9 @@
   let websocket: WebSocket | null = null;
   let messages: any[] = [];
 
+  const url = getUrl()
   onMount(() => {
-    websocket = new WebSocket('ws://localhost:8000'); // Replace with your WebSocket server URL
+    websocket = new WebSocket(url); // Replace with your WebSocket server URL
 
     websocket.onopen = () => {
         console.log('WebSocket connection opened');
