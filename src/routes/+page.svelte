@@ -39,7 +39,7 @@
         for (let i = 0; i < len; i++){
           const ordered_bid_price = raw_ordered_mep_bid[i]
           const ordered_ask_price = raw_ordered_mep_ask[i]
-          console.log(ordered_bid_price)
+          // console.log(ordered_bid_price)
           new_ordered_bid.push({
             ticker: ordered_bid_price.mep_key,
             ask: ordered_bid_price.ask,
@@ -52,7 +52,7 @@
           })
         }
 
-        ordered_bid = new_ordered_bid
+        ordered_bid = new_ordered_bid.reverse()
         ordered_ask = new_ordered_ask
     };
 

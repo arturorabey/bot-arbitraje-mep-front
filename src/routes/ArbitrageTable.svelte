@@ -2,7 +2,6 @@
   import type {MepRow} from "../lib/types.ts";
   type Props = {ordered_ask: MepRow[], ordered_bid: MepRow[]};
   let {ordered_ask, ordered_bid}:Props = $props();
-  ordered_bid.reverse()
 </script>
 
 <div class="p-4">
