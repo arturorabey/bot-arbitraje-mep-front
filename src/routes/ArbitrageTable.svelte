@@ -11,9 +11,9 @@
       <tr>
         <th>Ticker</th>
         <th>Bid</th>
+        <!-- <th>Ask</th> -->
         <th>Ask</th>
-        <th>Ask</th>
-        <th>Bid</th>
+        <!-- <th>Bid</th> -->
         <th>Ticker</th>
       </tr>
     </thead>
@@ -21,10 +21,10 @@
       {#each ordered_bid as _, i}
         <tr>
           <td>{ordered_bid[i].ticker}</td>
-          <td>{ordered_bid[i].bid}</td>
-          <td>{ordered_bid[i].ask}</td>
-          <td>{ordered_ask[i].ask}</td>
-          <td>{ordered_ask[i].bid}</td>
+          <td>{ordered_bid[i].bid.toFixed(2)}</td>
+          <!-- <td>{ordered_bid[i].ask}</td> -->
+          <td>{ordered_ask[i].ask.toFixed(2)}</td>
+          <!-- <td>{ordered_ask[i].bid}</td> -->
           <td>{ordered_ask[i].ticker}</td>
         </tr>
       {/each}
