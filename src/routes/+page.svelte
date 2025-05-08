@@ -69,6 +69,7 @@
         if (message.type === "orders_list") {
           // Update orders list
           orders = message.data;
+          console.log("NEW ORDER!", orders)
         } else if (message.type === "strategy_response") {
           // Handle strategy response
           handleStrategyResponse(message.data);
