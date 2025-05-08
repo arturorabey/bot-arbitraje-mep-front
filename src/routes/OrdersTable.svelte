@@ -1,7 +1,6 @@
 <script lang="ts">
 	import type { Order } from "$lib/types";
 
-
   type Params = {
     orders: Order[];
   };
@@ -18,17 +17,17 @@
         <th>Action</th>
         <th>Quantity</th>
         <th>Price</th>
-        <th>Total</th>
+        <th>cost</th>
       </tr>
     </thead>
     <tbody>
-      {#each params.orders as {ticker, action, quantity, price, total}}
+      {#each params.orders as {ticker, action, quantity, price, cost}}
         <tr>
           <td>{ticker}</td>
           <td>{action}</td>
           <td>{quantity}</td>
           <td>{price}</td>
-          <td>{total}</td>
+          <td>{cost}</td>
         </tr>
       {/each}
   </table>

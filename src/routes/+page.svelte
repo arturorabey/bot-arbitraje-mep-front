@@ -1,12 +1,12 @@
 <script lang="ts">
   import ArbitrageTable from "./ArbitrageTable.svelte";
-  import type {MepRow, Order} from "../lib/types.ts";
+  import type {MepPrice, Order, WebSocketMessage} from "../lib/types.ts";
 	import Caja from "./Caja.svelte";
 	import OrdersTable from "./OrdersTable.svelte";
   import { onMount, onDestroy } from 'svelte';
   import {getUrl} from "../lib/load_url"
-  let ordered_bid: MepRow[] = [];
-  let ordered_ask: MepRow[] = [];
+  let ordered_bid: MepPrice[] = [];
+  let ordered_ask: MepPrice[] = [];
   let orders: Order[] = [];
   let ARS = 0;
   let USD = 0;
@@ -16,9 +16,45 @@
   // }
 
   let websocket: WebSocket | null = null;
-  let messages: any[] = [];
-
   const url = getUrl()
+
+  function handleStrategyResponse(data: any) {
+    let new_ordered_bid: MepPrice[] = []
+    let new_ordered_ask: MepPrice[] = []
+
+    const raw_ordered_mep_bid = data.ordered_mep_bid;
+    const raw_ordered_mep_ask = data.ordered_mep_ask;
+    
+    // Update portfolio balances
+    ARS = data.ars;
+    USD = data.usd;
+    
+    // Update orders
+    orders = data.orders_list;
+
+    const len = raw_ordered_mep_ask.length;
+
+    for (let i = 0; i < len; i++) {
+      const ordered_bid_price = raw_ordered_mep_bid[i];
+      const ordered_ask_price = raw_ordered_mep_ask[i];
+      
+      new_ordered_bid.push({
+        ticker: ordered_bid_price.mep_key,
+        ask: ordered_bid_price.ask,
+        bid: ordered_bid_price.bid
+      });
+      
+      new_ordered_ask.push({
+        ticker: ordered_ask_price.mep_key,
+        ask: ordered_ask_price.ask,
+        bid: ordered_ask_price.bid
+      });
+    }
+
+    ordered_bid = new_ordered_bid.reverse();
+    ordered_ask = new_ordered_ask;
+  }
+
   onMount(() => {
     websocket = new WebSocket(url); // Replace with your WebSocket server URL
 
@@ -27,33 +63,21 @@
     };
 
     websocket.onmessage = (event) => {
-        let new_ordered_bid: MepRow[] = []
-        let new_ordered_ask: MepRow[] = []
-
-        const data = JSON.parse(event.data)
-        const raw_ordered_mep_bid = data.ordered_mep_bid
-        const raw_ordered_mep_ask = data.ordered_mep_ask
-
-        const len = raw_ordered_mep_ask.length
-
-        for (let i = 0; i < len; i++){
-          const ordered_bid_price = raw_ordered_mep_bid[i]
-          const ordered_ask_price = raw_ordered_mep_ask[i]
-          // console.log(ordered_bid_price)
-          new_ordered_bid.push({
-            ticker: ordered_bid_price.mep_key,
-            ask: ordered_bid_price.ask,
-            bid: ordered_bid_price.bid
-          })
-          new_ordered_ask.push({
-            ticker: ordered_ask_price.mep_key,
-            ask: ordered_ask_price.ask,
-            bid: ordered_ask_price.bid
-          })
-        }
-
-        ordered_bid = new_ordered_bid.reverse()
-        ordered_ask = new_ordered_ask
+      try {
+        const message = JSON.parse(event.data) as WebSocketMessage;
+        
+        if (message.type === "orders_list") {
+          // Update orders list
+          orders = message.data;
+        } else if (message.type === "strategy_response") {
+          // Handle strategy response
+          handleStrategyResponse(message.data);
+        } 
+        
+      } catch (error) {
+        console.error('Error parsing WebSocket message:', error);
+        console.error('Raw message:', event.data);
+      }
     };
 
     websocket.onerror = (error) => {

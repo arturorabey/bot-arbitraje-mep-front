@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type {MepRow} from "../lib/types.ts";
-  type Props = {ordered_ask: MepRow[], ordered_bid: MepRow[]};
+  import type {MepPrice} from "../lib/types.ts";
+  type Props = {ordered_ask: MepPrice[], ordered_bid: MepPrice[]};
   let {ordered_ask, ordered_bid}:Props = $props();
 </script>
 
