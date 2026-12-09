@@ -1,3 +1,16 @@
+# bot-arbitraje-mep-front
+
+> **Proyecto archivado, sin mantenimiento** (marzo a mayo de 2025). Tablero en Svelte para
+> [`bot-arbitraje-mep`](https://github.com/arturorabey/bot-arbitraje-mep): recibe por
+> websocket los precios, la cartera y las órdenes del bot. No hay garantía de que funcione.
+
+La URL del servidor se configura con `PUBLIC_DEV_URL` y `PUBLIC_PROD_URL`. El protocolo del
+websocket está en `websocket-docs.md`.
+
+---
+
+## README original (plantilla de SvelteKit)
+
 # sv
 
 Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
